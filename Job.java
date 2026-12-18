@@ -5,19 +5,21 @@ public class Job {
     private String documentName;
     private int pages;
 
-    Job() {
+    Job(){
         jobID = "C1";
         studentName = "Abdi";
         documentName = "WWW.COM";
         pages = 5;
     }
 
-    Job(String studentName, int pages, String jobID, String documentName) {
+    Job(String studentName, int pages, String jobID, String documentName){
         this.studentName = studentName;
         this.pages = pages;
         this.jobID = jobID;
         this.documentName = documentName;
     }
+
+
 
     public String getDocumentName() {
         return documentName;

@@ -50,11 +50,8 @@ public class ArrayQueue {
         }
 
         front = 0;
-
         rear = count;
-
         queue = larger;
-
         System.out.println("Expanded!");
     }
 
@@ -148,3 +145,8 @@ public class ArrayQueue {
 
 
 }
+
+
+
+
+

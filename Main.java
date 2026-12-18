@@ -1,114 +1,91 @@
 
-
-import java.util.Scanner;
-
 public class Main {
 
-    static Scanner input = new Scanner(System.in);
     static ArrayQueue queue = new ArrayQueue();
-
-    static int jobCounter = 101;
 
     public static void main(String[] args) {
 
-        int choice;
+        System.out.println("===== PRINT JOB QUEUE MANAGEMENT =====");
 
-        do {
-            System.out.println("\n===== PRINT JOB QUEUE MANAGEMENT =====");
-            System.out.println("1. Add Print Job");
-            System.out.println("2. Process Print Job");
-            System.out.println("3. Display All Jobs");
-            System.out.println("4. View First Job");
-            System.out.println("5. Check Queue Size");
-            System.out.println("6. Check if Queue is Empty");
-            System.out.println("7. Check if Queue is Full");
-            System.out.println("8. Expand Queue Capacity");
-            System.out.println("9. Reset Queue");
-            System.out.println("0. Exit");
 
-            System.out.print("Enter your choice: ");
-            choice = input.nextInt();
-            input.nextLine();
+        System.out.println("\nTEST 1: Dequeue from Empty Queue");
+        processJob();
 
-            switch (choice) {
 
-                case 1:
-                    addJob();
-                    break;
+        System.out.println("\nTEST 2: Add Four Jobs");
 
-                case 2:
-                    processJob();
-                    break;
+        addJob("Ahmed", "Assignment.pdf", 5, "J101");
+        addJob("Abdi", "Report.docx", 3, "J102");
+        addJob("Hassan", "Research.pdf", 7, "J103");
+        addJob("Mohamed", "Project.docx", 4, "J104");
 
-                case 3:
-                    queue.displayAll();
-                    break;
+        queue.displayAll();
 
-                case 4:
-                    viewFirstJob();
-                    break;
 
-                case 5:
-                    System.out.println("Queue Size: " + queue.size());
-                    break;
+        System.out.println("\nTEST 3: Dequeue Two Jobs");
 
-                case 6:
-                    if (queue.isEmpty()) {
-                        System.out.println("Queue is Empty!");
-                    } else {
-                        System.out.println("Queue is Not Empty!");
-                    }
-                    break;
+        processJob();
+        processJob();
 
-                case 7:
-                    if (queue.isFull()) {
-                        System.out.println("Queue is Full!");
-                    } else {
-                        System.out.println("Queue is Not Full!");
-                    }
-                    break;
 
-                case 8:
-                    queue.expandCapacity();
-                    break;
+        System.out.println("\nTEST 4: Add Two More Jobs");
 
-                case 9:
-                    queue.reset();
-                    break;
+        addJob("Ali", "Database.pdf", 6, "J105");
+        addJob("Omar", "Network.pdf", 8, "J106");
 
-                case 0:
-                    System.out.println("Program Closed. Thank You!");
-                    break;
+        queue.displayAll();
 
-                default:
-                    System.out.println("Invalid Choice! Try Again.");
-            }
+        System.out.println("\nTEST 5: Add One More Job");
 
-        } while (choice != 0);
+        addJob("Abdullahi", "JavaProject.pdf", 10, "J107");
 
-        input.close();
+        System.out.println("\nQueue after expansion:");
+        queue.displayAll();
+
+        System.out.println("Queue Size: " + queue.size());
+
+
+        System.out.println("\nTEST 6: Display and Dequeue All Jobs");
+
+        System.out.println("All Jobs:");
+        queue.displayAll();
+
+        System.out.println("\nProcessing All Jobs:");
+
+        while (!queue.isEmpty()) {
+            processJob();
+        }
+
+        System.out.println("Queue is Empty: " + queue.isEmpty());
+
+
+        System.out.println("\nTEST 7: Expand Capacity Separately");
+
+        addJob("Ahmed", "Test1.pdf", 2, "J108");
+        addJob("Abdi", "Test2.pdf", 3, "J109");
+
+        int oldSize = queue.size();
+
+        System.out.println("\nBefore Expansion:");
+        queue.displayAll();
+
+        queue.expandCapacity();
+
+        System.out.println("\nAfter Expansion:");
+        queue.displayAll();
+
+        System.out.println("Old Size: " + oldSize);
+        System.out.println("New Size: " + queue.size());
+
+        System.out.println("\n===== PROGRAM COMPLETED =====");
     }
 
 
-    public static void addJob() {
-
-        System.out.print("Enter Student Name: ");
-        String studentName = input.nextLine();
-
-        System.out.print("Enter Document Name: ");
-        String documentName = input.nextLine();
-
-        System.out.print("Enter Number of Pages: ");
-        int pages = input.nextInt();
-        input.nextLine();
-
-        if (pages <= 0) {
-            System.out.println("Pages must be greater than zero!");
-            return;
-        }
-
-        String jobID = "J" + jobCounter;
-        jobCounter++;
+    public static void addJob(
+            String studentName,
+            String documentName,
+            int pages,
+            String jobID) {
 
         Job newJob = new Job(
                 studentName,
@@ -119,8 +96,7 @@ public class Main {
 
         queue.enqueue(newJob);
 
-        System.out.println("Print Job Added Successfully!");
-        System.out.println("Your Job ID: " + jobID);
+        System.out.println("Job Added: " + jobID);
     }
 
 
@@ -131,17 +107,6 @@ public class Main {
         if (removedJob != null) {
             System.out.println("\nProcessing Print Job:");
             removedJob.displayJob();
-        }
-    }
-
-
-    public static void viewFirstJob() {
-
-        Job firstJob = queue.first();
-
-        if (firstJob != null) {
-            System.out.println("\nFirst Job in Queue:");
-            firstJob.displayJob();
         }
     }
 }
